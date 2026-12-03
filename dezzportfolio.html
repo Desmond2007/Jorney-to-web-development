@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Name | Portfolio</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #f4f6fb;
+            --text: #1b1f2a;
+            --muted: #5d6577;
+            --accent: #4f46e5;
+            --accent-text: #ffffff;
+            --border: #e2e6f0;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f1220;
+            --surface: #171b2e;
+            --text: #eef0f8;
+            --muted: #a2a9bf;
+            --accent: #8b83ff;
+            --accent-text: #0f1220;
+            --border: #262b45;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background .3s, color .3s
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        section {
+            padding: 80px 0
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            margin-bottom: 8px
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-bottom: 36px
+        }
+
+        /* NAV */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 10
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text)
+        }
+
+        .links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            list-style: none
+        }
+
+        .links a {
+            color: var(--text);
+            font-weight: 500
+        }
+
+        .links a:hover {
+            color: var(--accent)
+        }
+
+        .icon-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 1rem
+        }
+
+        #menuBtn {
+            display: none
+        }
+
+        /* HERO */
+        .hero {
+            padding: 110px 0 90px;
+            text-align: center
+        }
+
+        .hero .hi {
+            color: var(--accent);
+            font-weight: 600
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            margin: 10px 0
+        }
+
+        .hero p {
+            max-width: 560px;
+            margin: 0 auto 28px;
+            color: var(--muted);
+            font-size: 1.1rem
+        }
+
+        .typed {
+            color: var(--accent);
+            border-right: 2px solid var(--accent);
+            padding-right: 3px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            font-size: 1rem
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: var(--accent-text)
+        }
+
+        .btn.ghost {
+            background: none;
+            color: var(--accent);
+            margin-left: 10px
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 36px;
+            align-items: center
+        }
+
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #ec4899);
+            display: grid;
+            place-items: center;
+            font-size: 4rem;
+            color: #fff;
+            font-weight: 800
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px
+        }
+
+        .skill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: .9rem
+        }
+
+        /* PROJECTS */
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 26px;
+            flex-wrap: wrap
+        }
+
+        .filter {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 7px 16px;
+            border-radius: 999px;
+            cursor: pointer
+        }
+
+        .filter.active {
+            background: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            transition: transform .2s
+        }
+
+        .card:hover {
+            transform: translateY(-5px)
+        }
+
+        .card h3 {
+            margin-bottom: 6px
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: .95rem;
+            margin-bottom: 12px
+        }
+
+        .tag {
+            font-size: .78rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-right: 8px
+        }
+
+        /* CONTACT */
+        form {
+            display: grid;
+            gap: 14px;
+            max-width: 560px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font: inherit
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid var(--accent)
+        }
+
+        #formMsg {
+            min-height: 1.4em;
+            font-weight: 600
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted)
+        }
+
+        .socials a {
+            margin: 0 8px
+        }
+
+        @media(max-width:700px) {
+            .about {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-items: center
+            }
+
+            .skills {
+                justify-content: center
+            }
+
+            #menuBtn {
+                display: block
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 1px solid var(--border)
+            }
+
+            .links.open {
+                display: flex
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">DEZZ DESMO</a>
+            <ul class="links" id="links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button></li>
+            </ul>
+            <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="container">
+                <p class="hi">Hello, I'm</p>
+                <h1>Dezz Desmo</h1>
+                <p>I'm a <span class="typed" id="typed"></span></p>
+                <p>I build clean, useful software and I'm always learning something new.</p>
+                <a href="#projects" class="btn primary">View My Work</a>
+                <a href="#contact" class="btn ghost">Contact Me</a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" style="background:var(--surface)">
+            <div class="container">
+                <h2>About Me</h2>
+                <p class="sub">A little about who I am</p>
+                <div class="about">
+                    <div class="avatar">YN</div>
+                    <div>
+                        <p>I'm a software engineering student passionate about problem solving and building things
+                            people can actually use. Replace this paragraph with your story, your goals, and what you're
+                            looking for.</p>
+                        <div class="skills" id="skills"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="container">
+                <h2>Projects</h2>
+                <p class="sub">Things I've built</p>
+                <div class="filters" id="filters"></div>
+                <div class="grid" id="grid"></div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" style="background:var(--surface)">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p class="sub">Have a project or opportunity? Send me a message.</p>
+                <form id="form" novalidate>
+                    <input type="text" id="name" placeholder="Your name" required>
+                    <input type="email" id="email" placeholder="Your email" required>
+                    <textarea id="message" rows="5" placeholder="Your message" required></textarea>
+                    <button type="submit" class="btn primary">Send Message</button>
+                    <p id="formMsg"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="socials">
+            <a href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:otienodesmond2007@gmail.com">Email</a>
+        </div>
+        <p style="margin-top:10px">© <span id="year"></span> Dezz Desmo. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* ====== EDIT YOUR DATA HERE ====== */
+        const roles = ["Software Engineering Student", "C & Python Developer", "Problem Solver"];
+        const skills = ["C", "Python", "JavaScript", "HTML/CSS", "Git", "SQL"];
+        const projects = [
+            { title: "Supermarket Sales System", cat: "C", desc: "A console-based sales and inventory system written in C.", link: "#" },
+            { title: "Student Portal", cat: "Web", desc: "A responsive web app for viewing grades and timetables.", link: "#" },
+            { title: "To-Do App", cat: "Web", desc: "Simple task manager with local saving.", link: "#" },
+            { title: "Number Guessing Game", cat: "Python", desc: "A fun command-line game with difficulty levels.", link: "#" },
+            { title: "Bank Account Simulator", cat: "C", desc: "Deposit, withdraw and balance features using structs.", link: "#" },
+            { title: "Weather Dashboard", cat: "Web", desc: "Shows weather for any city using a public API.", link: "#" }
+        ];
+        const CONTACT_EMAIL = "otienodesmond2007@gmail.com"; // form opens the user's email app with this address
+        /* ================================= */
+
+        // Year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Skills
+        document.getElementById("skills").innerHTML =
+            skills.map(s => `<span class="skill">${s}</span>`).join("");
+
+        // Projects + filters
+        const grid = document.getElementById("grid");
+        const filtersEl = document.getElementById("filters");
+        const cats = ["All", ...new Set(projects.map(p => p.cat))];
+
+        function render(cat) {
+            grid.innerHTML = projects
+                .filter(p => cat === "All" || p.cat === cat)
+                .map(p => `<div class="card"><h3>${p.title}</h3><p>${p.desc}</p>
+        <span class="tag">${p.cat}</span><a href="${p.link}">View →</a></div>`).join("");
+        }
+        filtersEl.innerHTML = cats.map((c, i) =>
+            `<button class="filter ${i === 0 ? 'active' : ''}" data-cat="${c}">${c}</button>`).join("");
+        filtersEl.addEventListener("click", e => {
+            if (!e.target.dataset.cat) return;
+            document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+            e.target.classList.add("active");
+            render(e.target.dataset.cat);
+        });
+        render("All");
+
+        // Typing effect
+        const typedEl = document.getElementById("typed");
+        let r = 0, c = 0, deleting = false;
+        (function type() {
+            const word = roles[r];
+            typedEl.textContent = word.slice(0, c);
+            if (!deleting && c < word.length) { c++; setTimeout(type, 90); }
+            else if (!deleting) { deleting = true; setTimeout(type, 1300); }
+            else if (c > 0) { c--; setTimeout(type, 45); }
+            else { deleting = false; r = (r + 1) % roles.length; setTimeout(type, 300); }
+        })();
+
+        // Theme toggle
+        const themeBtn = document.getElementById("themeBtn");
+        function setTheme(t) {
+            document.documentElement.setAttribute("data-theme", t);
+            themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+        }
+        setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        themeBtn.addEventListener("click", () =>
+            setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+        // Mobile menu
+        const links = document.getElementById("links");
+        document.getElementById("menuBtn").addEventListener("click", () => links.classList.toggle("open"));
+        links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
+
+        // Contact form (validates, then opens email app)
+        document.getElementById("form").addEventListener("submit", e => {
+            e.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+            const msg = document.getElementById("formMsg");
+            if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
+                msg.style.color = "#e11d48";
+                msg.textContent = "Please fill in all fields with a valid email.";
+                return;
+            }
+            msg.style.color = "#16a34a";
+            msg.textContent = "Opening your email app...";
+            location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message + "\n\nFrom: " + name + " (" + email + ")")}`;
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>

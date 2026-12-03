@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Creatures Circle Line</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #10131c;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        "use strict";
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        const mouse = { x: 0, y: 0 };
+        let time = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            mouse.x = canvas.width / 2;
+            mouse.y = canvas.height / 2;
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        window.addEventListener("pointermove", (event) => {
+            mouse.x = event.clientX;
+            mouse.y = event.clientY;
+        });
+
+        resizeCanvas();
+
+        class Segment {
+            constructor(x, y, length, angle = 0) {
+                this.x = x;
+                this.y = y;
+                this.length = length;
+                this.angle = angle;
+            }
+
+            follow(targetX, targetY) {
+                const dx = targetX - this.x;
+                const dy = targetY - this.y;
+                this.angle = Math.atan2(dy, dx);
+
+                this.x = targetX - Math.cos(this.angle) * this.length;
+                this.y = targetY - Math.sin(this.angle) * this.length;
+            }
+
+            endPoint() {
+                return {
+                    x: this.x + Math.cos(this.angle) * this.length,
+                    y: this.y + Math.sin(this.angle) * this.length
+                };
+            }
+        }
+
+        class Creature {
+            constructor(x, y, segmentCount, segmentLength, speed) {
+                this.spine = [];
+                this.speed = speed;
+
+                for (let i = 0; i < segmentCount; i++) {
+                    this.spine.push(
+                        new Segment(x - i * segmentLength, y, segmentLength)
+                    );
+                }
+            }
+
+            update(targetX, targetY) {
+                const head = this.spine[0];
+                const dx = targetX - head.x;
+                const dy = targetY - head.y;
+                const distance = Math.hypot(dx, dy);
+
+                if (distance > 1) {
+                    const step = Math.min(this.speed, distance);
+                    head.x += (dx / distance) * step;
+                    head.y += (dy / distance) * step;
+                }
+
+                for (let i = 1; i < this.spine.length; i++) {
+                    const previous = this.spine[i - 1];
+                    const end = previous.endPoint();
+                    this.spine[i].follow(end.x, end.y);
+                }
+            }
+
+            draw() {
+                for (let i = this.spine.length - 1; i >= 0; i--) {
+                    const segment = this.spine[i];
+                    const end = segment.endPoint();
+                    const hue = (i * 7 + time * 90) % 360;
+                    const width = Math.max(3, 18 - i * 0.35);
+
+                    ctx.strokeStyle = `hsl(${hue}, 100%, 62%)`;
+                    ctx.lineWidth = width;
+                    ctx.lineCap = "round";
+
+                    ctx.beginPath();
+                    ctx.moveTo(segment.x, segment.y);
+                    ctx.lineTo(end.x, end.y);
+                    ctx.stroke();
+                }
+
+                const head = this.spine[0];
+                const headEnd = head.endPoint();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(headEnd.x, headEnd.y, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const creature = new Creature(
+            canvas.width / 2,
+            canvas.height / 2,
+            30,
+            14,
+            3
+        );
+
+        function animate() {
+            time += 1;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            creature.update(mouse.x, mouse.y);
+            creature.draw();
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+
+</html>

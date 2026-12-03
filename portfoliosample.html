@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dezz Desmo | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .photo{
+            height: 120px;
+            border-radius: 250px;
+            border-style: solid;color: rgb(113, 20, 167);
+            position: left;
+        }
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: #1e293b;
+        }
+
+        header h1 {
+            font-size: 40px;
+            color: #38bdf8;
+        }
+
+        header p {
+            font-size: 18px;
+            margin-top: 10px;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #38bdf8;
+            margin-left:0px ;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        section {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            cursor: pointer;
+
+        }
+
+        .skill {
+            background: #1e291e;
+            padding: 10px 15px;
+            border-radius: 20px;
+        }
+    
+        
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #1e293b;
+            color: #94a3b8;
+        }
+        .form{
+            display :grid;
+            gap: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px;
+            padding: 200px;
+            border-radius: 10px;
+            background-color: #1e293b;
+        }
+        .btns{
+            display: inline-block;
+            background: #2b22d3f8;
+            color: #ebeeeb;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img class="photo" src="IMG-20261108-WA0041 (1).jpg" alt="profile photo">
+
+        <h1>Dezz Desmo</h1>
+        <p>Web Developer | I build websites that work for everyone</p>
+        <a href="https://wa.me/254707868968" class="btn">Chat on WhatsApp</a>
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+        <p>Hello, I'm Dezz. I'm learning web development and building real, functional websites. This is my first live
+            portfolio.</p>
+    </section>
+
+    <section>
+        <h2>My Skills</h2>
+        <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">C programming</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>My Projects</h2>
+        <div class="card">
+            <h3>My First Website</h3>
+            <p>My first HTML website saved on GitHub.</p>
+        </div>
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>This website you are looking at right now.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Contact Me</h2>
+        <p>Want a website like this? Message me on WhatsApp.</p>
+        <a href="https://wa.me/254707868968" class="btn">Send Message</a>
+    </section>
+<section >
+    <div class="container">
+        <h2>Contact Me</h2>
+        <form class="form" action="mailto:otienodesmond2007@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="Name" placeholder="Your name" required>
+            <input type="email" name="Email" placeholder="Your email" required>
+            <textarea name="Message" rows="4" placeholder="Your message" required></textarea>
+            <button type="submit" class="btns ">Send</button>
+        </form>
+    </div>
+</section>
+
+    <footer>
+        <p>© 2026 Dezz Desmo. Built with HTML & CSS.</p>
+    </footer>
+
+</body>
+
+</html>
